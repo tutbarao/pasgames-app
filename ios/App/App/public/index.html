@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Loading</title>
+<style>
+/* Everything visual (name, logo, colours, link) comes from config.json on the website. */
+:root{--bg:#0a0c0f;--acc:#a6f02a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;font:15px system-ui,sans-serif;color:#ddd}
+#st{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse 70% 45% at 50% 50%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%),var(--bg)}
+.w{position:relative;width:min(78vw,520px);display:grid;place-items:center}
+.w img{width:100%;height:auto;display:block;opacity:0;transform:scale(1.6);filter:blur(14px)}
+.w .pa,.w .pb{position:absolute;inset:0;height:100%;transform:translateX(-70vw) skewX(-20deg);filter:blur(8px)}
+.w .pb{transform:translateX(70vw) skewX(-20deg)}
+.two #lg{visibility:hidden}
+.one .pa,.one .pb{display:none}
+.go.two .pa{animation:inX .7s cubic-bezier(.2,.9,.25,1.05) .25s forwards}
+.go.two .pb{animation:inX .7s cubic-bezier(.2,.9,.25,1.05) .35s forwards}
+.go.two .w{animation:punch .35s ease-out 1s}
+@keyframes inX{60%{filter:blur(2px)}to{transform:none;opacity:1;filter:none}}
+@keyframes punch{40%{transform:scale(1.06)}to{transform:scale(1)}}
+.sh{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#fff 48%,#fff 52%,transparent 65%) -150% 0/60% 100% no-repeat;opacity:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.fl{position:absolute;left:50%;top:50%;width:700px;height:700px;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle closest-side,#ffffffcc,color-mix(in srgb,var(--acc) 45%,transparent) 35%,transparent);opacity:0;pointer-events:none}
+.nm{margin-top:18px;font-weight:700;font-size:22px;letter-spacing:1px;color:#fff;opacity:0}
+.bar{width:min(52vw,280px);height:5px;border-radius:3px;background:#ffffff14;overflow:hidden;margin-top:22px;opacity:0}
+.bar b{display:block;height:100%;width:0;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.cap{margin-top:10px;font-size:13px;color:#8a8f99;opacity:0}
+.note{position:fixed;left:16px;right:16px;bottom:24px;text-align:center;font-size:13px;color:#cfd3da;opacity:0}
+.go.one .w #lg{animation:in .8s cubic-bezier(.2,.9,.25,1.05) .2s forwards}
+.go .fl{animation:fl .6s ease-out .85s forwards}
+.go .sh{animation:shn 1s ease-in-out 1.3s forwards}
+.go .nm,.go .bar,.go .cap,.go .note{animation:fd .4s 1.6s forwards}
+.go .bar b{animation:ld var(--load,1.6s) cubic-bezier(.4,0,.2,1) 1.8s forwards}
+@keyframes in{70%{filter:blur(1px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fl{30%{opacity:1;transform:translate(-50%,-50%) scale(.6)}to{opacity:0;transform:translate(-50%,-50%) scale(1.1)}}
+@keyframes shn{0%{opacity:1;background-position:-150% 0}to{opacity:1;background-position:250% 0}}
+@keyframes fd{to{opacity:1}}@keyframes ld{to{width:100%}}
+@media(prefers-reduced-motion:reduce){.go *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<div id="st">
+  <div style="display:flex;flex-direction:column;align-items:center">
+    <div class="w"><img id="lg" src="logo.png" alt=""><img class="pa" id="la" src="logo-left.png" alt=""><img class="pb" id="lb" src="logo-right.png" alt=""><div class="sh" id="sh"></div><div class="fl"></div></div>
+    <div class="nm" id="nm"></div>
+    <div class="bar"><b></b></div>
+    <div class="cap" id="cap">Loading…</div>
+  </div>
+  <div class="note" id="nt"></div>
+</div>
+<script>
+{
+// ====== SETTINGS (only change these if the website moves) ======
+var CONFIG_URL = "https://drakorya.com.br/app/config.json";
+var ALLOWED_HOSTS = ["pasgamestudio.com.br","drakoryagames.com.br","drakorya.com.br"];          // the app only opens these sites (and their subdomains)
+var DEFAULT = {name:"Pas Games", url:"https://pasgamestudio.com.br/", logo:"logo.png", logoLeft:"logo-left.png", logoRight:"logo-right.png", background:"#0a0c0f", accent:"#a6f02a", loadingText:"Loading…", introSeconds:3.5, notice:"", showName:false};
+// ================================================================
+var DEBUG=false;
+function dbg(m){if(!DEBUG)return;var d=document.getElementById("dbg");if(!d){d=document.createElement("pre");d.id="dbg";d.style.cssText="position:fixed;left:8px;right:8px;top:8px;z-index:9;background:#000c;color:#9f9;padding:10px;font:12px monospace;white-space:pre-wrap;border-radius:8px";document.body.appendChild(d)}d.textContent+=m+"\n"}
+function allowed(u){try{var h=new URL(u).hostname;return /^https:$/.test(new URL(u).protocol)&&ALLOWED_HOSTS.some(function(a){return h===a||h.endsWith("."+a)})}catch(e){return false}}
+function saved(){try{return JSON.parse(localStorage.getItem("app_cfg")||"null")}catch(e){return null}}
+function keep(c){try{localStorage.setItem("app_cfg",JSON.stringify(c))}catch(e){}}
+function load(){
+  var ctl=window.AbortController?new AbortController():null;var t=setTimeout(function(){ctl&&ctl.abort()},5000);
+  return fetch(CONFIG_URL+"?t="+Date.now(),{cache:"no-store",signal:ctl&&ctl.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw "HTTP "+r.status;return r.json()}).then(function(c){if(!allowed(c.url))throw "url not allowed: "+c.url;keep(c);dbg("OK: config read. Will open "+c.url);return c}).catch(function(e){dbg("FAILED to use config ("+(e&&e.message||e)+"). If it says 'Failed to fetch', the config server is missing the CORS header. Using "+((saved()||DEFAULT).url));return saved()||DEFAULT});
+}
+var start=Date.now(),st=document.getElementById("st");
+function bust(u){if(!u||!/^https?:/.test(u))return u;return u+(u.indexOf("?")<0?"?":"&")+"v="+CB}
+var CB=Date.now();
+function apply(c){
+  c=Object.assign({},DEFAULT,c||{});
+  c.logo=bust(c.logo);c.logoLeft=bust(c.logoLeft);c.logoRight=bust(c.logoRight);
+  var r=document.documentElement.style;r.setProperty("--bg",c.background);r.setProperty("--acc",c.accent);
+  document.title=c.name;var nm=document.getElementById("nm");nm.textContent=c.name;nm.style.display=c.showName?"":"none";
+  document.getElementById("cap").textContent=c.loadingText;document.getElementById("nt").textContent=c.notice||"";
+  var img=document.getElementById("lg");if(c.logo&&img.getAttribute("src")!==c.logo){img.onerror=function(){img.onerror=null;img.src="logo.png"};img.src=c.logo}
+  var two=!!(c.logoLeft&&c.logoRight);st.classList.toggle("two",two);st.classList.toggle("one",!two);
+  if(two){[["la",c.logoLeft,"logo-left.png"],["lb",c.logoRight,"logo-right.png"]].forEach(function(x){var e=document.getElementById(x[0]);if(e.getAttribute("src")!==x[1]){e.onerror=function(){e.onerror=null;e.src=x[2]};e.src=x[1]}})}
+  var m="url("+JSON.stringify(img.src)+")";var sh=document.getElementById("sh");sh.style.webkitMaskImage=m;sh.style.maskImage=m;
+  st.style.setProperty("--load",Math.max(.8,(c.introSeconds||3.5)-1.8)+"s");
+  return c;
+}
+var first=apply(saved()||DEFAULT);st.classList.add("go");
+load().then(function(c){
+  c=apply(c);
+  var wait=Math.max(0,(c.introSeconds||3.5)*1000-(Date.now()-start));
+  setTimeout(function(){
+    if(DEBUG){dbg("Debug mode: not redirecting.");return}
+    if(!navigator.onLine){location.replace("offline.html");return}
+    location.replace(allowed(c.url)?c.url:DEFAULT.url);
+  },wait);
+});
+}
+</script>
+</body>
+</html>

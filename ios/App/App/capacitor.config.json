@@ -1,0 +1,45 @@
+{
+	"appId": "com.pasgames.app",
+	"appName": "Pas Games",
+	"webDir": "www",
+	"appendUserAgent": "PasGamesApp",
+	"server": {
+		"allowNavigation": [
+			"pasgamestudio.com.br",
+			"*.pasgamestudio.com.br",
+			"drakoryagames.com.br",
+			"*.drakoryagames.com.br",
+			"drakorya.com.br",
+			"*.drakorya.com.br"
+		]
+	},
+	"android": {
+		"allowMixedContent": false,
+		"captureInput": true
+	},
+	"ios": {
+		"contentInset": "never",
+		"scrollEnabled": true
+	},
+	"plugins": {
+		"SplashScreen": {
+			"launchShowDuration": 300,
+			"launchAutoHide": true,
+			"backgroundColor": "#0a0c0f",
+			"showSpinner": false,
+			"androidSpinnerStyle": "large",
+			"spinnerColor": "#ffd23f"
+		},
+		"SystemBars": {
+			"insetsHandling": "native",
+			"style": "DARK"
+		},
+		"CapacitorHttp": {
+			"enabled": true
+		}
+	},
+	"packageClassList": [
+		"AppPlugin",
+		"SplashScreenPlugin"
+	]
+}
