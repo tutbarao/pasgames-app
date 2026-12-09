@@ -4,17 +4,10 @@
   "webDir": "www",
   "appendUserAgent": "PasGamesApp",
   "server": {
-    "allowNavigation": [
-      "pasgamestudio.com.br",
-      "*.pasgamestudio.com.br",
-      "drakoryagames.com.br",
-      "*.drakoryagames.com.br",
-      "drakorya.com.br",
-      "*.drakorya.com.br"
-    ]
+    "allowNavigation": ["*"]
   },
   "android": {
-    "allowMixedContent": false,
+    "allowMixedContent": true,
     "captureInput": true
   },
   "ios": {
