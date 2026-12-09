@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>No connection</title>
+<style>
+html,body{margin:0;height:100%;background:#0a0c0f;color:#eee;font:16px/1.5 system-ui,sans-serif}
+main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+svg{width:96px;height:96px;margin-bottom:16px;color:#a6f02a}
+h1{margin:0 0 8px;font-size:24px}p{margin:0 0 24px;color:#9aa0aa;max-width:300px}
+button{min-height:50px;padding:0 32px;border:0;border-radius:12px;background:#a6f02a;color:#0d1400;font-weight:700;font-size:16px}
+</style></head>
+<body><main>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 9-2.6M8.5 16a5 5 0 0 1 5.5-1"/><path d="M3 3l18 18"/><circle cx="12" cy="20" r="1"/></svg>
+<h1>No internet connection</h1><p>Check your Wi-Fi or mobile data and try again.</p><button id="r">Try again</button>
+</main>
+<script>
+document.getElementById("r").onclick=function(){location.replace("index.html")};
+window.addEventListener("online",function(){location.replace("index.html")});
+</script>
+</body></html>
