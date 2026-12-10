@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Pas Games</string>
-    <string name="title_activity_main">Pas Games</string>
-    <string name="package_name">com.pasgames.app</string>
-    <string name="custom_url_scheme">com.pasgames.app</string>
+    <string name="app_name">FixApp</string>
+    <string name="title_activity_main">FixApp</string>
+    <string name="package_name">com.fixapp.app</string>
+    <string name="custom_url_scheme">com.fixapp.app</string>
 </resources>

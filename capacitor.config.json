@@ -1,8 +1,8 @@
 {
-  "appId": "com.pasgames.app",
-  "appName": "Pas Games",
+  "appId": "com.fixapp.app",
+  "appName": "FixApp",
   "webDir": "www",
-  "appendUserAgent": "PasGamesApp",
+  "appendUserAgent": "FixApp",
   "server": {
     "allowNavigation": ["*"]
   },

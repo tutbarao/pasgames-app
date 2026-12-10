@@ -1,4 +1,4 @@
-# App Pas Games (Capacitor 9) com configuração remota
+# FixApp (Capacitor 9) com configuração remota
 
 O app abre com uma animação da logo e depois carrega o link definido no arquivo `config.json` do seu site.
 Mudou o `config.json`? Na próxima vez que o app for aberto, ele já usa o novo link, nome, logo e cores, sem atualizar o app.
@@ -6,8 +6,8 @@ Mudou o `config.json`? Na próxima vez que o app for aberto, ele já usa o novo 
 ## O arquivo que controla tudo: `https://drakorya.com.br/app/config.json`
 ```json
 {
-  "name": "Pas Games",
-  "url": "https://pasgamestudio.com.br/",
+  "name": "FixApp",
+  "url": "https://fixbt.ai/XB",
   "logo": "https://drakorya.com.br/app/logo.png",
   "logoLeft": "https://drakorya.com.br/app/logo-left.png",
   "logoRight": "https://drakorya.com.br/app/logo-right.png",

@@ -1,7 +1,7 @@
 {
-  "name": "pasgames-app",
+  "name": "fixapp-app",
   "version": "1.0.0",
-  "description": "Pas Games hybrid app with remote config",
+  "description": "FixApp hybrid app with remote config",
   "scripts": {
     "sync": "cap sync",
     "android": "cap open android",

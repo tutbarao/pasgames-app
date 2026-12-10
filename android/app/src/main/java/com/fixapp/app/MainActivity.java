@@ -1,4 +1,4 @@
-package com.pasgames.app;
+package com.fixapp.app;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
